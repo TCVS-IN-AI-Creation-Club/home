@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TCVS AI 創作社｜數位互動與網頁遊戲作品集</title>
-  <script src="https://jsdelivr.net"></script>
+  <script src="./qrcode.min.js"></script>
   <style>
     :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --accent-hover:#0284c7; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -29,8 +29,7 @@
     .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); align-items:center; justify-content:center; z-index:50; padding:1rem; }
     .modal.active { display:flex; }
     .modal-box { background:var(--card); padding:1.8rem; border-radius:16px; text-align:center; max-width:340px; width:100%; border:1px solid rgba(255,255,255,0.12); }
-    #qrcode { background:#fff; padding:14px; border-radius:12px; margin:1rem auto; display:inline-flex; align-items:center; justify-content:center; min-width:230px; min-height:230px; }
-    #qrcode img, #qrcode canvas { display:block; }
+    #qrcode { background:#fff; padding:16px; border-radius:12px; margin:1rem auto; display:inline-flex; align-items:center; justify-content:center; min-width:242px; min-height:242px; }
     .url-text { font-size:0.8rem; color:var(--accent); word-break:break-all; margin-bottom:1rem; }
     .modal-actions { display:flex; flex-direction:column; gap:0.6rem; }
     footer { text-align:center; margin-top:3.5rem; color:var(--muted); font-size:0.85rem; }
@@ -43,9 +42,7 @@
       <h1>大甲高工 AI 創作社｜數位互動作品集</h1>
       <p>臺中市立大甲工業高級中等學校・學生自主開發與 AI 輔助創作展示</p>
     </header>
-
     <main class="grid" id="cardGrid"></main>
-
     <footer>© 2026 TCVS IN AI Creation Club（臺中市立大甲高工 AI 創作社）</footer>
   </div>
 
@@ -62,85 +59,54 @@
   </div>
 
   <script>
-    const BASE_CLUB = "https://github.io";
-    const BASE_DEV = "https://github.io";
-
+    const CLUB = "https://github.io";
+    const DEV = "https://github.io";
     const WORKS = [
-      { badge: "音樂節奏遊戲・Sound-001", title: "霓虹心跳（霓虹節奏）", desc: "128 BPM 節拍下落式音樂遊戲，支援長鍵按住、毫秒級太早／太晚精準判定統計、畫面鼓點震動與雙手鍵盤／手機觸控跑道打擊。", btn: "開始遊玩", url: BASE_CLUB + "AI-Web-Games---Sound-001/" },
-      { badge: "3D 沙盒生存・Sound-002", title: "方塊世界", desc: "第一人稱 3D 方塊建造與生存冒險！支援 9 種方塊切換、抓鉤飛躍、彈跳方塊與 TNT 爆破，還能自訂照片貼到追擊殭屍臉上。", btn: "開始遊玩", url: BASE_CLUB + "AI-Web-Games---Sound-002/" },
-      { badge: "彈幕射擊戰・Sound-003", title: "雷霆特攻 2.2", desc: "快節奏俯視角戰場射擊遊戲，挑戰高血量首領（BOSS）並拾取強化道具，支援電腦鍵鼠瞄準與手機觸控拖曳自動射擊。", btn: "開始遊玩", url: BASE_CLUB + "AI-Web-Games---Sound-003/" },
-      { badge: "財經策略模擬・Sound-004", title: "AI 股市大富翁模擬器 v3.0.2", desc: "內建 K 線與信用槓桿交易、企業危機併購與自建上市公司模式、AI 首席量化分析師診斷，並支援最多 4 人線上聯機對決。", btn: "進入模擬器", url: BASE_CLUB + "AI-Web-Games---Sound-004/" },
-      { badge: "開放世界飛車・Sound-005", title: "霓虹街區", desc: "無邊界賽博城市開放世界！自由步行或搶車改裝、開啟氮氣甩尾衝刺、接送包裹賺取賞金，並使用電磁脈衝與煙霧彈突破警網。", btn: "開始遊玩", url: BASE_CLUB + "AI-Web-Games---Sound-005/" },
-      { badge: "3D 校園導覽 (v3.9.8)", title: "大甲高工 3D 校景地圖", desc: "歡慶創校 89 週年！收錄全校 39 處實景地標、各樓層配置速查、無障礙與步行／開車路線模擬，支援即時天氣與多視角導覽。", btn: "開啟 3D 地圖", url: BASE_DEV + "tcvs-3d-map/" },
-      { badge: "聲控節拍賽博空戰", title: "聲波突擊 2.0：頻率超載", desc: "結合高／中／低音高武器變形、128 BPM 節拍踩點散射、語音指令（護盾／超載／震波）與鍵鼠戰術連攜的互動射擊遊戲。", btn: "開始遊玩", url: BASE_DEV + "sonic-surge/" }
+      { badge: "音樂節奏遊戲・Sound-001", title: "霓虹心跳（霓虹節奏）", desc: "128 BPM 節拍下落式音樂遊戲，支援長鍵按住、毫秒級判定統計與雙手鍵盤／手機觸控打擊。", btn: "開始遊玩", url: CLUB + "AI-Web-Games---Sound-001/" },
+      { badge: "3D 沙盒生存・Sound-002", title: "方塊世界", desc: "第一人稱 3D 方塊建造與生存冒險！支援 9 種方塊切換、抓鉤飛躍、彈跳方塊與 TNT 爆破。", btn: "開始遊玩", url: CLUB + "AI-Web-Games---Sound-002/" },
+      { badge: "彈幕射擊戰・Sound-003", title: "雷霆特攻 2.2", desc: "快節奏俯視角戰場射擊遊戲，挑戰高血量首領並拾取強化道具，支援電腦鍵鼠與手機觸控。", btn: "開始遊玩", url: CLUB + "AI-Web-Games---Sound-003/" },
+      { badge: "財經策略模擬・Sound-004", title: "AI 股市大富翁模擬器 v3.0.2", desc: "內建 K 線與融資槓桿、企業併購與自建上市公司模式，並支援最多 4 人線上聯機對決。", btn: "進入模擬器", url: CLUB + "AI-Web-Games---Sound-004/" },
+      { badge: "開放世界飛車・Sound-005", title: "霓虹街區", desc: "無邊界賽博城市開放世界！自由步行或搶車改裝、開啟氮氣甩尾衝刺與接送包裹賺賞金。", btn: "開始遊玩", url: CLUB + "AI-Web-Games---Sound-005/" },
+      { badge: "3D 校園導覽 (v3.9.8)", title: "大甲高工 3D 校景地圖", desc: "歡慶創校 89 週年！收錄全校 39 處實景地標、樓層配置速查與步行／開車路線模擬導覽。", btn: "開啟 3D 地圖", url: DEV + "tcvs-3d-map/" },
+      { badge: "聲控節拍賽博空戰", title: "聲波突擊 2.0：頻率超載", desc: "結合高／中／低音高武器變形、128 BPM 節拍踩點散射與語音指令的互動射擊遊戲。", btn: "開始遊玩", url: DEV + "sonic-surge/" }
     ];
 
     const grid = document.getElementById("cardGrid");
-    WORKS.forEach((w, idx) => {
-      const art = document.createElement("article");
-      art.className = "card";
-      art.innerHTML = '<div><span class="badge">' + w.badge + '</span><h2>' + w.title + '</h2><p>' + w.desc + '</p></div><div class="actions"><a href="' + w.url + '" target="_blank" class="btn btn-primary">' + w.btn + '</a><button class="btn btn-outline" onclick="openQR(' + idx + ')">顯示 QR Code</button></div>';
-      grid.appendChild(art);
+    WORKS.forEach((w, i) => {
+      const el = document.createElement("article");
+      el.className = "card";
+      el.innerHTML = '<div><span class="badge">' + w.badge + '</span><h2>' + w.title + '</h2><p>' + w.desc + '</p></div><div class="actions"><a href="' + w.url + '" target="_blank" class="btn btn-primary">' + w.btn + '</a><button class="btn btn-outline" onclick="showQR(' + i + ')">顯示 QR Code</button></div>';
+      grid.appendChild(el);
     });
 
     let currentTitle = "";
-    function openQR(idx) {
-      const item = WORKS.at(idx);
+    function showQR(i) {
+      const item = WORKS[i];
       currentTitle = item.title;
       document.getElementById("qrTitle").textContent = item.title;
       document.getElementById("qrUrl").textContent = item.url;
       const box = document.getElementById("qrcode");
       box.innerHTML = "";
-      if (typeof qrcode !== "undefined") {
-        const qr = qrcode(0, "M");
-        qr.addData(item.url);
-        qr.make();
-        const count = qr.getModuleCount();
-        const scale = Math.floor(210 / count);
-        const size = count * scale;
-        const canvas = document.createElement("canvas");
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, size, size);
-        ctx.fillStyle = "#000000";
-        for (let r = 0; r < count; r++) {
-          for (let c = 0; c < count; c++) {
-            if (qr.isDark(r, c)) ctx.fillRect(c * scale, r * scale, scale, scale);
-          }
-        }
-        box.appendChild(canvas);
-      } else {
-        const img = document.createElement("img");
-        img.width = 210;
-        img.height = 210;
-        img.src = "https://quickchart.io" + encodeURIComponent(item.url);
-        box.appendChild(img);
-      }
+      new QRCode(box, { text: item.url, width: 210, height: 210, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
       document.getElementById("qrModal").classList.add("active");
     }
 
     function downloadQR() {
-      const canvas = document.querySelector("#qrcode canvas");
-      if (!canvas) { alert("請直接對圖片按右鍵另存圖片"); return; }
-      const pad = 20;
-      const out = document.createElement("canvas");
-      out.width = canvas.width + pad * 2;
-      out.height = canvas.height + pad * 2;
+      const box = document.getElementById("qrcode");
+      const src = box.querySelector("canvas") || box.querySelector("img");
+      if (!src) return;
+      const pad = 20, out = document.createElement("canvas");
+      out.width = 210 + pad * 2; out.height = 210 + pad * 2;
       const ctx = out.getContext("2d");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, out.width, out.height);
-      ctx.drawImage(canvas, pad, pad);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(src, pad, pad, 210, 210);
       const a = document.createElement("a");
       a.download = currentTitle + "_QRCode.png";
       a.href = out.toDataURL("image/png");
       a.click();
     }
 
-    function closeQR() {
-      document.getElementById("qrModal").classList.remove("active");
-    }
+    function closeQR() { document.getElementById("qrModal").classList.remove("active"); }
   </script>
 </body>
 </html>
